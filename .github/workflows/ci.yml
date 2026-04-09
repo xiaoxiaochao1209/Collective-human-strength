@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install tools
+        run: npm install -g markdownlint-cli markdown-link-check
+
+      - name: Lint markdown
+        run: find . -name "*.md" -print0 | xargs -0 markdownlint
+
+      - name: Check markdown links
+        run: |
+          set -e
+          find . -name "*.md" -print0 | while IFS= read -r -d '' file; do
+            markdown-link-check "$file" --quiet
+          done

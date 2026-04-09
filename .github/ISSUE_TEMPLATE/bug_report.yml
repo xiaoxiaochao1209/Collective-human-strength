@@ -1,0 +1,25 @@
+name: 问题反馈
+description: 报告一个需要修复的问题
+title: "[Bug] "
+labels: []
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 请写清楚现象、复现步骤和你的预期结果
+      placeholder: 例如：我提交了某个文件后，目录结构出现冲突
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 影响范围
+      description: 请说明影响到哪些文件、目录或协作流程
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 可填写截图、链接、讨论记录等

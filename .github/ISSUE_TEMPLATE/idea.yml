@@ -1,0 +1,24 @@
+name: 创意提案
+description: 提交新的创作方向、协作机制或内容提案
+title: "[Idea] "
+labels: []
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案内容
+      description: 你希望新增什么，或如何改进仓库
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: 为什么有价值
+      description: 请说明它对社区协作的帮助
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: 可行做法
+      description: 如果你已经有初步方案，请写在这里
